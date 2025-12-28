@@ -22,5 +22,5 @@ urlpatterns = [
     path('books/', include('apps.books.urls')),
     # path('cart/', include('apps.cart.urls')),
     path('orders/', include('apps.orders.urls')),
-    path('', include('apps.accounts.urls')),
+    path('account/', include('apps.accounts.urls')),
 ]
