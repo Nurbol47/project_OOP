@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html class="light" lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>BookStore - Главная</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2C3E50", "primary-dark": "#1a252f", "accent": "#E67E22", "background-light": "#F8F9FA", "background-dark": "#17191b",
+                        "text-main": "#333333",
+                    },
+                    fontFamily: {
+                        "display": ["Roboto", "Inter", "sans-serif"],
+                        "body": ["Roboto", "Inter", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Roboto', 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-neutral-200">
+    <header
+        class="sticky top-0 z-50 w-full bg-white dark:bg-[#1e2124] border-b border-[#ecedee] dark:border-gray-800 shadow-sm">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+            <div class="flex h-20 items-center justify-between gap-8">
+                <div class="flex items-center gap-2 text-primary dark:text-white shrink-0">
+                    <span class="material-symbols-outlined text-4xl text-accent">menu_book</span>
+                    <h1 class="text-2xl font-bold tracking-tight text-primary dark:text-white hidden sm:block">BookStore
+                    </h1>
+                </div>
+                <div class="flex flex-1 max-w-2xl">
+                    <div class="relative w-full">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500">
+                            <span class="material-symbols-outlined">search</span>
+                        </div>
+                        <input
+                            class="block w-full rounded-lg border-none bg-[#ecedee] dark:bg-gray-800 py-2.5 pl-10 pr-4 text-sm text-text-main dark:text-white focus:ring-2 focus:ring-accent focus:bg-white dark:focus:bg-gray-700 transition-colors"
+                            placeholder="Найти книгу, автора, жанр..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+                    <nav
+                        class="hidden md:flex items-center gap-6 text-sm font-medium text-text-main dark:text-gray-300">
+                        <a class="hover:text-accent transition-colors" href="#">Каталог</a>
+                        <a class="hover:text-accent transition-colors" href="#">Акции</a>
+                        <a class="hover:text-accent transition-colors" href="#">Блог</a>
+                    </nav>
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button aria-label="Favorites"
+                            class="relative p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors group">
+                            <span class="material-symbols-outlined group-hover:text-accent">favorite</span>
+                        </button>
+                        <button aria-label="Cart"
+                            class="relative p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors group">
+                            <span class="material-symbols-outlined group-hover:text-accent">shopping_cart</span>
+                            <span
+                                class="absolute top-1 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white">3</span>
+                        </button>
+                        <button aria-label="Profile"
+                            class="relative p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors group">
+                            <span class="material-symbols-outlined group-hover:text-accent">account_circle</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="w-full flex-col items-center">
+        <section class="w-full bg-white dark:bg-[#1e2124]">
+            <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-8">
+                <div class="relative overflow-hidden rounded-2xl bg-primary shadow-lg group">
+                    <div class="absolute inset-0 z-0">
+                        <img alt="Open book on wooden table with warm lighting"
+                            class="h-full w-full object-cover opacity-20 mix-blend-overlay"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8-aGZzG3XJ5TWMb6tyjbF2brQjXKZLhiOVhsi73jvCilENxJShHV9auAbVN45zZ06L7FAEiUgInMMgjp5myfKxGLAMQ1VXqXSCWifTaDOkLIhN7fJIL28mizHqxraF-bEcjXfzRxtem0dqvbXzg5a5uRsbBc2biE4MH-kt8DyfglRMFDXj-Q0_UjTXFSyO5NDEJFgvEeOP8UYUJpScVa8iWt4G2leG9OPt7YmbpCzoruUdyugf1TIFB2TikubdvuRwwDHWiVtSVSF" />
+                    </div>
+                    <div class="relative z-10 flex flex-col items-start justify-center px-8 py-16 sm:px-12 lg:py-24">
+                        <span
+                            class="mb-4 inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">Свежий
+                            завоз</span>
+                        <h2
+                            class="mb-4 max-w-2xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl font-display">
+                            Большое поступление <br />новинок
+                        </h2>
+                        <p class="mb-8 max-w-lg text-lg text-gray-200">
+                            Самые ожидаемые книги месяца уже на складе. Откройте для себя новые миры и истории от
+                            любимых авторов первыми.
+                        </p>
+                        <button
+                            class="inline-flex items-center justify-center rounded-lg bg-accent px-8 py-3 text-base font-bold text-white transition-all hover:bg-[#d35400] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2">
+                            Смотреть каталог
+                        </button>
+                    </div>
+                    <button
+                        class="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm transition-colors hidden md:block">
+                        <span class="material-symbols-outlined text-3xl">chevron_left</span>
+                    </button>
+                    <button
+                        class="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm transition-colors hidden md:block">
+                        <span class="material-symbols-outlined text-3xl">chevron_right</span>
+                    </button>
+                    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+                        <button class="w-3 h-3 rounded-full bg-white transition-colors"></button>
+                        <button class="w-3 h-3 rounded-full bg-white/40 hover:bg-white/60 transition-colors"></button>
+                        <button class="w-3 h-3 rounded-full bg-white/40 hover:bg-white/60 transition-colors"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-10">
+            <h3 class="mb-6 text-2xl font-bold text-primary dark:text-white">Популярные жанры</h3>
+            <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                <a class="group flex flex-col items-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md border border-gray-100 dark:border-gray-700"
+                    href="#">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">auto_stories</span>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Художественная</span>
+                </a>
+                <a class="group flex flex-col items-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md border border-gray-100 dark:border-gray-700"
+                    href="#">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-full bg-green-50 text-green-600 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">psychology</span>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Психология</span>
+                </a>
+                <a class="group flex flex-col items-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md border border-gray-100 dark:border-gray-700"
+                    href="#">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-full bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">rocket_launch</span>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Фантастика</span>
+                </a>
+                <a class="group flex flex-col items-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md border border-gray-100 dark:border-gray-700"
+                    href="#">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-full bg-orange-50 text-accent group-hover:bg-accent group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">child_care</span>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Детские</span>
+                </a>
+                <a class="group flex flex-col items-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md border border-gray-100 dark:border-gray-700"
+                    href="#">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">trending_up</span>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Бизнес</span>
+                </a>
+                <a class="group flex flex-col items-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md border border-gray-100 dark:border-gray-700"
+                    href="#">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-600 group-hover:bg-gray-600 group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">school</span>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Учебная</span>
+                </a>
+            </div>
+        </section>
+        <section class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-primary dark:text-white">Популярные книги</h2>
+                <a class="text-sm font-medium text-accent hover:text-[#d35400] flex items-center gap-1 transition-colors"
+                    href="#">
+                    Смотреть все <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group h-full border border-gray-100 dark:border-gray-700">
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-200">
+                        <img alt="Book cover of The Great Gatsby showing blue eyes on dark background"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-MJz6TdHJSpW2vqn1OgYj4c3hjFWN6MV8SjOhcrH3KKBDc23xDsMfKnfvchFzPUITA6K-5ARz9DF3hTxSYou4E5qxnmgI7LQq-mqoOjW54AXir5pAHuH92IkzklKmh0c7xN6_0GguhIRsF5KVs0HBZ3la7_X2MeQ-B9Fdmw-4Lyo0X22o9LKNCLzKHFqMrb1xLXxFqQTEQZkUfbcn_BuRR7nHChj-edCL0Cw6p413mzLMrQZJUbCFR45HKSZQTaAMHn2wtgo7Z1ke" />
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-gray-500 dark:text-gray-300 hover:text-red-500 hover:bg-white transition-colors shadow-sm"
+                            title="В избранное">
+                            <span class="material-symbols-outlined text-xl">favorite</span>
+                        </button>
+                        <div
+                            class="absolute bottom-3 left-3 bg-accent text-white text-xs font-bold px-2 py-1 rounded shadow-sm">
+                            Хит продаж</div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star_half</span>
+                            <span class="text-xs text-gray-400 ml-1 font-medium">4.8</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white leading-tight mb-1 line-clamp-2">
+                            Великий Гэтсби</h3>
+                        <p class="text-sm text-gray-500 mb-4">Ф. Скотт Фицджеральд</p>
+                        <div class="mt-auto flex items-end justify-between gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400 line-through">600 ₽</span>
+                                <span class="text-xl font-bold text-primary dark:text-white">450 ₽</span>
+                            </div>
+                            <button
+                                class="bg-accent hover:bg-[#d35400] text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span>
+                                <span>В корзину</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group h-full border border-gray-100 dark:border-gray-700">
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-200">
+                        <img alt="Minimalist book cover for 1984 with large eye graphic"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1wOA0PRp4CVjkgxGSqpbJa3K45NjEAgn6fvv2gfpZ_fawU-4oRwrnD__8N7lye7VSzVquEAid4fPPOZqQ4IS0HdIr7apqvjFbzhWZhpZOGlBO-tm2pJxXP_dpUb7V8WwMAXMU_X2Y3HxTdTD98m0BS-Y6RTxESmKo5bu9tsL0qjjT48PRFYuF069QYybvWG2jmXtbojYHdjjE3Pjx8ZlMyD7cL9N5kfs9IGuJMzaYcE_kNKpvRVn3E3iSUMCRqAPOR1VOP0hRDU4S" />
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-gray-500 dark:text-gray-300 hover:text-red-500 hover:bg-white transition-colors shadow-sm"
+                            title="В избранное">
+                            <span class="material-symbols-outlined text-xl">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px]">star</span>
+                            <span class="text-xs text-gray-400 ml-1 font-medium">4.0</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white leading-tight mb-1 line-clamp-2">
+                            1984</h3>
+                        <p class="text-sm text-gray-500 mb-4">Джордж Оруэлл</p>
+                        <div class="mt-auto flex items-end justify-between gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-xl font-bold text-primary dark:text-white">320 ₽</span>
+                            </div>
+                            <button
+                                class="bg-primary hover:bg-primary-dark dark:bg-gray-700 dark:hover:bg-gray-600 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span>
+                                <span>В корзину</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group h-full border border-gray-100 dark:border-gray-700 opacity-80">
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-200">
+                        <img alt="Abstract colorful book cover art"
+                            class="h-full w-full object-cover grayscale transition-transform duration-300"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpvjefpvTnlh5F6ktt0I6jlmkjucFh-N0ZcHzQykXak8tS2y3Xd4KDOwctaj-E7RNFezYGP34jGwYQP4pagDcjjFZUdZR--sVDK07pZDkL1qn1IXoqael3PCsgcJgyDHCpeZolVhmA1lc3Oue9a1Bmcc62W3fRWO7V6NYgvYvsrU1XeVOYuqm3wFsDmCkGAzxkB7L01ImgY82uH0uiV63pSQqg2h7v01lJ_fIgPpAOaI-dkmkG3aFRRvvqMgCoznr9lYmYMY-v9Hl5" />
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-gray-500 dark:text-gray-300 hover:text-red-500 hover:bg-white transition-colors shadow-sm"
+                            title="В избранное">
+                            <span class="material-symbols-outlined text-xl">favorite</span>
+                        </button>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/40">
+                            <span class="px-3 py-1 bg-white/95 text-gray-800 text-sm font-bold rounded shadow-lg">Нет в
+                                наличии</span>
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="text-xs text-gray-400 ml-1 font-medium">5.0</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white leading-tight mb-1 line-clamp-2">
+                            Убить пересмешника</h3>
+                        <p class="text-sm text-gray-500 mb-4">Харпер Ли</p>
+                        <div class="mt-auto flex items-end justify-between gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-xl font-bold text-gray-400">380 ₽</span>
+                            </div>
+                            <button
+                                class="bg-gray-200 text-gray-400 cursor-not-allowed rounded-lg px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2"
+                                disabled="">
+                                <span class="material-symbols-outlined text-lg">notifications</span>
+                                <span>Сообщить</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group h-full border border-gray-100 dark:border-gray-700">
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-200">
+                        <img alt="Dark moody book cover with subtle typography"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYS6gQ4sRx6k8UTJqMuzxLxPj6HRIlRyig0NyrMCZQdp2evANakhzhoFyM4L9R7HhoTHbYwmKYHrWwgDUai3_zCG2XEqDE78Djx9d7b0JsM4Yag2CwUCcUUb4C_7Fay7mub85_aueWKrMrJUTMEaeWMChhLSj6ZTxSue-DwL5iogItJUaLK3ECekzX2xt73fvij7wUHzz1ilx1w0DvxCqbLc477hMgZYwANCf0F6c_iJfTSRma4SiC4jxAFpgBrhn_ycD_cVy46H7k" />
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-gray-500 dark:text-gray-300 hover:text-red-500 hover:bg-white transition-colors shadow-sm"
+                            title="В избранное">
+                            <span class="material-symbols-outlined text-xl">favorite</span>
+                        </button>
+                        <div
+                            class="absolute bottom-3 left-3 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded shadow-sm">
+                            Новинка</div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px]">star_border</span>
+                            <span class="text-xs text-gray-400 ml-1 font-medium">4.2</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white leading-tight mb-1 line-clamp-2">
+                            Тень ветра</h3>
+                        <p class="text-sm text-gray-500 mb-4">Карлос Руис Сафон</p>
+                        <div class="mt-auto flex items-end justify-between gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400 line-through">750 ₽</span>
+                                <span class="text-xl font-bold text-accent">590 ₽</span>
+                            </div>
+                            <button
+                                class="bg-primary hover:bg-primary-dark dark:bg-gray-700 dark:hover:bg-gray-600 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span>
+                                <span>В корзину</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section
+            class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-10 bg-gray-50 dark:bg-transparent rounded-3xl my-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-primary dark:text-white">Новинки</h2>
+                <a class="text-sm font-medium text-accent hover:text-[#d35400] flex items-center gap-1 transition-colors"
+                    href="#">
+                    В каталог <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group h-full border border-gray-100 dark:border-gray-700">
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-200">
+                        <img alt="Stack of vintage books with leather binding"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0P-V5ClB0OKC4tSIrK8vtkFdvsGg5Pu8sEigGpwyJeayS8hjLKg2yCqOfPDLomqllke03WHVUdnUw0MFYFp7UgLeK2RR1z1JJ2nNlRucEEKSVTjlU1zs-lozuIwMhHXHOqgVQ2SOpVxfhjxcgGzsfQaniLhlqRskf3aKVpJSw-9auzMfhbSD_K0vD3PQ4C4AZhICCP7Kd50K5B88EyW3agDkmLr3VVdZpOlsHVbBEi4aci87b4ZFuTceK8PqG_Ep4ekGSSQtnePSm" />
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-gray-500 dark:text-gray-300 hover:text-red-500 hover:bg-white transition-colors shadow-sm"
+                            title="В избранное">
+                            <span class="material-symbols-outlined text-xl">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="text-xs text-gray-400 ml-1 font-medium">5.0</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white leading-tight mb-1 line-clamp-2">
+                            Мастер и Маргарита</h3>
+                        <p class="text-sm text-gray-500 mb-4">Михаил Булгаков</p>
+                        <div class="mt-auto flex items-end justify-between gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-xl font-bold text-primary dark:text-white">550 ₽</span>
+                            </div>
+                            <button
+                                class="bg-primary hover:bg-primary-dark dark:bg-gray-700 dark:hover:bg-gray-600 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span>
+                                <span>В корзину</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group h-full border border-gray-100 dark:border-gray-700">
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-200">
+                        <img alt="Open book pages forming a heart shape"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMMZPDDfFGQKCwT0ZnfN_wsECkBd8TjfspUMzJ4FW82iMaq3ykAyXv4uEFmEKrFpNlNy1EipXuOq4CD9kjixj6b7IcNmeFfGUG-rQ2MwpiVm0jpowK_0XT-GtcS0OYM28j8mcSHrDyouHQo6q-bm8GZ98KQzdMgbc0D78bszphkXacc8-izepc61V9LQ5a8xi8wl6Z3giOyulpfnva6xuolsoTWbcFX9NQOHD-b7iFhekAdhAa_-t3MKOL8OfYPxxpSEUPngjEZCtm" />
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-gray-500 dark:text-gray-300 hover:text-red-500 hover:bg-white transition-colors shadow-sm"
+                            title="В избранное">
+                            <span class="material-symbols-outlined text-xl">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star_half</span>
+                            <span class="material-symbols-outlined text-[18px]">star_border</span>
+                            <span class="text-xs text-gray-400 ml-1 font-medium">3.5</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white leading-tight mb-1 line-clamp-2">
+                            Цветы для Элджернона</h3>
+                        <p class="text-sm text-gray-500 mb-4">Дэниел Киз</p>
+                        <div class="mt-auto flex items-end justify-between gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-xl font-bold text-primary dark:text-white">410 ₽</span>
+                            </div>
+                            <button
+                                class="bg-primary hover:bg-primary-dark dark:bg-gray-700 dark:hover:bg-gray-600 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span>
+                                <span>В корзину</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group h-full border border-gray-100 dark:border-gray-700">
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-200">
+                        <img alt="Night sky full of stars background for a book cover"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBprGnbKYxWHtyQlXW4N03m2vmriSbktbh_u8KfyF2zbVw6QZf04oYE9tr0Cflnier-1hCZy8gMdfbHj-54Q8gqT8EAukagz2lkfYwh2X_96l_VO5ROBCcbJJ2ddFyVmygg_-XIDtBHXau-kDBUdhSvNvZ3M8VzoVsKRbK66GrMm6UbcS3DKcvhF8D5yOEifDKvAQzKOFAHIE3WG1d8UboHK6r57kZs6PbIuvxALJezcK9eZ0U8wv5bB38X1P7LEQ4y5H6zLuPtMpP7" />
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-gray-500 dark:text-gray-300 hover:text-red-500 hover:bg-white transition-colors shadow-sm"
+                            title="В избранное">
+                            <span class="material-symbols-outlined text-xl">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="text-xs text-gray-400 ml-1 font-medium">4.9</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white leading-tight mb-1 line-clamp-2">
+                            Маленький принц</h3>
+                        <p class="text-sm text-gray-500 mb-4">Антуан де Сент-Экзюпери</p>
+                        <div class="mt-auto flex items-end justify-between gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400 line-through">400 ₽</span>
+                                <span class="text-xl font-bold text-accent">350 ₽</span>
+                            </div>
+                            <button
+                                class="bg-primary hover:bg-primary-dark dark:bg-gray-700 dark:hover:bg-gray-600 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span>
+                                <span>В корзину</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group h-full border border-gray-100 dark:border-gray-700">
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-200">
+                        <img alt="Architectural detail used for book cover design"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-j5b3-BFVtd3LslcKb-RmKdJnvt8Lag-NHWX8SwyjJzkwaOFmrP3qBvE0wbXryrjddz-QjUwy4UQegAcM7jYl0aRJAfk_V75NOXNnDK8nkdROgKMshLQiXbV9Y6Yv8ohdn3-KK9a86-TpTuTQjQRTWaAjivOkCTwzZhWorERBMGCrhYIhasJRUPqWstYXMite1gCOfUcWyWz8lzWMSRTC2VGZsgoiiNShSu3NBjJ7MN1WLO5L41iWe2Lg-n59ZMV-iccM665g8OgA" />
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-gray-500 dark:text-gray-300 hover:text-red-500 hover:bg-white transition-colors shadow-sm"
+                            title="В избранное">
+                            <span class="material-symbols-outlined text-xl">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px] fill">star</span>
+                            <span class="material-symbols-outlined text-[18px]">star_border</span>
+                            <span class="text-xs text-gray-400 ml-1 font-medium">4.1</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white leading-tight mb-1 line-clamp-2">
+                            Триумфальная арка</h3>
+                        <p class="text-sm text-gray-500 mb-4">Эрих Мария Ремарк</p>
+                        <div class="mt-auto flex items-end justify-between gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-xl font-bold text-text-main dark:text-white">480 ₽</span>
+                            </div>
+                            <button
+                                class="bg-primary hover:bg-primary-dark dark:bg-gray-700 dark:hover:bg-gray-600 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span>
+                                <span>В корзину</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-white dark:bg-[#1e2124] border-t border-[#ecedee] dark:border-gray-800 pt-16 pb-8">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 text-primary dark:text-white mb-6">
+                        <span class="material-symbols-outlined text-3xl text-accent">menu_book</span>
+                        <h2 class="text-xl font-bold tracking-tight">BookStore</h2>
+                    </div>
+                    <p class="text-gray-500 dark:text-gray-400 mb-6">Ваш проводник в мир литературы. Лучшие книги,
+                        быстрая доставка и отличный сервис с 2010 года.</p>
+                    <div class="flex gap-4">
+                        <a class="text-gray-400 hover:text-accent transition-colors" href="#">
+                            <img alt="VK" class="w-6 h-6 filter grayscale hover:grayscale-0 transition-all"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_usHPFncchfSHy0aMcvZ2LQYH53fbh0PQO_BS5Br-FtjLN0YRy80HzH8G7-63SIlqLt9FxUlg_zjnxH5eZ9LigX1V9EzWSra-IUyf45FspGXHe_MYU81VtKgS2HQFlTWweC2v5BP-f-CZvU67Zf2DDd5Rziq0yxweWDlSmDfqOGHqNnasKq2YDi0R5oAnP87qcr3qMid3atgUAg7YQ7RNa-RCAl5vOOiA65v4MlPhKxitMqE2yEighopHa4ELanO4TzcTXVAJNgBd" />
+                        </a>
+                        <a class="text-gray-400 hover:text-accent transition-colors" href="#">
+                            <img alt="Telegram" class="w-6 h-6 filter grayscale hover:grayscale-0 transition-all"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOrAZ_SzZ55IUHmCuBimFayqoBU0N-MjGAHUi1k0Ee_R0iE-uGjsS6DgKOZx2CG6nm1w5wxkoNPgRBu9wcC952ZRHod2TIAm3jJH3sEndPEhtcj67e2LKWoUcFWljfcykojn_PUN9NqQolempcymi_5FVmmytzhwcfATiaPePoTAKuNMV3wVJKgwHYE8W9fbkPtdDW9jT2ogTOM8OlqnEzVNzoSqUq1dgrV1_qPr0boGhf-4MSu2_2r4SYzeNOeK6aYZgPhqZZxPsR" />
+                        </a>
+                        <a class="text-gray-400 hover:text-accent transition-colors" href="#">
+                            <img alt="YouTube" class="w-6 h-6 filter grayscale hover:grayscale-0 transition-all"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjoYSq1247CdvYWxoRjVERZmKkqGzJTtIC3PsQjFylKurzExEQ-ThFVg4E6cb9wlUjv3suaJJZCT8m4QStmvcCGD3XaVY90oSXlXDpJxZV6-XOB3TgUuaZ3v0VVTwKvCkGRB3GgRPHfytlaFshlaXqnacf5rSD2PngXEYX06dKx3a6s5m3zWye78k2kgrcaG0cm92ddKSa7MmJr0HkzWTy-8azwfWt4lbfWsL1XH49MBO9XAGIC6eWHaWk49tm3gwEVhtIFfLR0IKi" />
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-text-main dark:text-white mb-4">Покупателям</h3>
+                    <ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a class="hover:text-accent transition-colors" href="#">Как сделать заказ</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Оплата и доставка</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Возврат товара</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Бонусная программа</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Подарочные карты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-text-main dark:text-white mb-4">Компания</h3>
+                    <ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a class="hover:text-accent transition-colors" href="#">О нас</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Новости</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Карьера</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Адреса магазинов</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-text-main dark:text-white mb-4">Контакты</h3>
+                    <ul class="space-y-4 text-sm text-gray-500 dark:text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent shrink-0">call</span>
+                            <span>
+                                <a class="hover:text-accent transition-colors font-medium text-text-main dark:text-gray-200"
+                                    href="tel:88001234567">8 (800) 123-45-67</a>
+                                <span class="block text-xs mt-1">Ежедневно с 9:00 до 21:00</span>
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent shrink-0">mail</span>
+                            <a class="hover:text-accent transition-colors"
+                                href="mailto:support@bookstore.ru">support@bookstore.ru</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent shrink-0">location_on</span>
+                            <span>Москва, ул. Книжная, д. 42, офис 301</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="border-t border-gray-100 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+                <p>© 2023 BookStore. Все права защищены.</p>
+                <div class="flex gap-6">
+                    <a class="hover:text-accent transition-colors" href="#">Политика конфиденциальности</a>
+                    <a class="hover:text-accent transition-colors" href="#">Публичная оферта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
